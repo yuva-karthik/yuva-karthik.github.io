@@ -378,3 +378,175 @@ section {
 .work__item-img img {
     display: none;
 }
+
+
+/* ==========================================================
+   RESPONSIVE: tablet & mobile (desktop above 1024px untouched)
+   ========================================================== */
+
+/* prevent sideways scroll everywhere */
+html, body { overflow-x: hidden; }
+img { max-width: 100%; }
+
+/* ---------- Tablet (<= 1024px) ---------- */
+@media (max-width: 1024px) {
+	:root { --fz-big: 44px; }
+
+	section { padding-top: 100px; padding-bottom: 30px; }
+	.work { padding-top: 100px; }
+
+	.content { padding: 0 40px; }
+
+	/* header */
+	.header {
+		padding: 0 40px;
+		height: 100vh;
+		height: 100svh;
+		min-height: 520px;
+	}
+	.title { font-size: clamp(40px, 9vw, 72px); line-height: 1.05; }
+
+	.header__img {
+		width: 55%;
+		right: 40px;
+		opacity: .55;           /* keep the headline readable over the image */
+	}
+
+	.header__marq-wrapp { padding: 8px 40px; }
+	.header__marq-txt {
+		font-size: 26px;
+		padding-right: 45px;
+		margin-right: 10px;
+	}
+	.header__marq-star { width: 30px; height: 30px; }
+
+	/* section titles */
+	.section-title {
+		font-size: clamp(34px, 8vw, 56px);
+		margin-bottom: 40px;
+		line-height: 1;
+	}
+	.section-title__square { width: 100px; height: 100px; }
+
+	/* about: stack image over text */
+	.about__wrapp {
+		flex-direction: column;
+		gap: 40px;
+	}
+	.about__img,
+	.about__txt { width: 100%; }
+	.about__img { height: 60vh; max-height: 520px; }
+	.about__txt { padding-right: 0; }
+	.about__p { font-size: 18px; }
+
+	/* benefits: 2 columns */
+	.benefits__list { gap: 32px 30px; justify-content: flex-start; }
+	.benefits__item { width: calc(50% - 15px); }
+	.benefits__num { font-size: 48px; }
+	.benefits__p { font-size: 18px; }
+
+	/* work / research cards: single column, height follows content */
+	.work__wrapp {
+		padding: 0 40px;
+		row-gap: 28px;
+		flex-direction: column;
+		flex-wrap: nowrap;
+	}
+	.work__item {
+		width: 100%;
+		height: auto;
+		min-height: 0;
+	}
+	.work__item-num {
+		position: relative;           /* no longer floats over the text */
+		display: block;
+		font-size: 36px;
+		margin-bottom: 8px;
+		mix-blend-mode: normal;
+	}
+	.work__item-img { height: auto; }
+	.work__item-img a { padding: 28px; min-height: 0; height: auto; }
+	.work__item-img a p { font-size: 15px; }
+
+	/* find me */
+	.serv__item-txt { font-size: clamp(28px, 6vw, 40px); }
+	.serv__item-arrow { width: 40px; height: 40px; }
+
+	/* footer */
+	.footer { height: 70vh; padding: 0 20px; }
+	.footer__div {
+		font-size: clamp(36px, 9vw, 60px);
+		letter-spacing: clamp(4px, 1.5vw, 12px);
+		text-align: center;
+	}
+}
+
+/* ---------- Phone (<= 640px) ---------- */
+@media (max-width: 640px) {
+	section { padding-top: 70px; padding-bottom: 20px; }
+	.work { padding-top: 70px; }
+
+	.content { padding: 0 20px; }
+
+	.header {
+		padding: 0 20px;
+		min-height: 480px;
+	}
+	.title {
+		font-size: clamp(30px, 10.5vw, 48px);
+		overflow-wrap: anywhere;
+	}
+	.title .stroke { display: block; }   /* "Engineering" / "spectacular reality" on separate lines */
+
+	/* hero image becomes a soft full-bleed backdrop */
+	.header__img {
+		width: 100%;
+		right: 0;
+		opacity: .35;
+	}
+
+	.header__marq-wrapp { padding: 6px 20px; }
+	.header__marq-txt {
+		font-size: 18px;
+		padding-right: 32px;
+		margin-right: 8px;
+	}
+	.header__marq-star { width: 22px; height: 22px; }
+
+	.section-title {
+		font-size: clamp(28px, 9.5vw, 40px);
+		margin-bottom: 28px;
+	}
+	.section-title__square { width: 70px; height: 70px; }
+	.about .section-title { text-align: left; }
+
+	.about__wrapp { gap: 28px; }
+	.about__img { height: 50vh; max-height: 380px; }
+	.about__p { font-size: 16px; line-height: 1.55; }
+
+	.benefits__list { gap: 28px; }
+	.benefits__item { width: 100%; }
+	.benefits__num { font-size: 40px; }
+	.benefits__p { font-size: 16px; }
+
+	.work__wrapp { padding: 0 20px; row-gap: 20px; }
+	.work__item-num { font-size: 28px; }
+	.work__item-img a { padding: 22px 18px; }
+	.work__item-img a strong {
+		font-size: clamp(22px, 7vw, 30px);
+		overflow-wrap: anywhere;
+		margin-bottom: 10px;
+	}
+	.work__item-img a p { font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+	.work__item-img a span { margin-top: 16px; }
+
+	.serv__item { padding: 24px 0; }
+	.serv__item-txt { font-size: clamp(22px, 7vw, 30px); padding-right: 50px; }
+	.serv__item-arrow { width: 30px; height: 30px; }
+
+	.footer { height: 55vh; }
+	.footer__div {
+		font-size: clamp(28px, 10vw, 44px);
+		letter-spacing: 3px;
+	}
+}

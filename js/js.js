@@ -4,8 +4,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
+	// Tablet / phone: use native scrolling and lighter parallax
+	const isSmall = window.matchMedia('(max-width: 1024px)').matches;
+
 	Splitting();
-	luxy.init();
+	if (!isSmall) luxy.init();   // luxy's fake smooth-scroll misbehaves on touch devices
 	gsap.registerPlugin(ScrollTrigger);
 
 	const gTl = gsap.timeline();
@@ -35,7 +38,7 @@ document.addEventListener("DOMContentLoaded", function () {
 			},
 			yPercent: -150
 		})
-		gsap.to('.header .stroke', {
+		if (!isSmall) gsap.to('.header .stroke', {
 			scrollTrigger: {
 				trigger: '.header',
 				start: 'top top',
@@ -43,7 +46,7 @@ document.addEventListener("DOMContentLoaded", function () {
 			},
 			xPercent: 50
 		})
-		gsap.to('.header__img', {
+		if (!isSmall) gsap.to('.header__img', {
 			scrollTrigger: {
 				trigger: '.header',
 				start: 'top top',
@@ -87,7 +90,7 @@ document.addEventListener("DOMContentLoaded", function () {
 				start: 'top bottom',
 				scrub: 1.9
 			},
-			yPercent: 80
+			yPercent: isSmall ? 10 : 80
 		})
 		gsap.from('.about__img img', {
 			scrollTrigger: {
@@ -103,7 +106,7 @@ document.addEventListener("DOMContentLoaded", function () {
 				start: 'top bottom',
 				scrub: 1.9
 			},
-			yPercent: 50
+			yPercent: isSmall ? 0 : 50
 		})
 	}
 	about();
@@ -112,7 +115,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	//benefits
 	function benefits() {
 		gsap.from('.benefits__num', {
-			x: (i, el) => (1 - parseFloat(el.getAttribute('data-speed'))),
+			x: (i, el) => isSmall ? 0 : (1 - parseFloat(el.getAttribute('data-speed'))),
 			scrollTrigger: {
 				trigger: '.benefits__list',
 				start: 'top bottom',
@@ -126,7 +129,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	//portfolio
 	function portfolio() {
 		gsap.from('.work__item, .work__item-num', {
-			y: (i, el) => (1 - parseFloat(el.getAttribute('data-speed'))),
+			y: (i, el) => isSmall ? 0 : (1 - parseFloat(el.getAttribute('data-speed'))),
 			scrollTrigger: {
 				trigger: '.work',
 				start: 'top bottom',
@@ -148,7 +151,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	//serv
 	function serv() {
 		gsap.from('.serv__item-arrow', {
-			x: (i, el) => (1 - parseFloat(el.getAttribute('data-speed'))),
+			x: (i, el) => isSmall ? 0 : (1 - parseFloat(el.getAttribute('data-speed'))),
 			scrollTrigger: {
 				trigger: '.serv__list',
 				start: 'top bottom',
@@ -162,7 +165,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	//footer
 	function footer() {
 		gsap.from('.footer__div span', {
-			y: (i, el) => (1 - parseFloat(el.getAttribute('data-speed'))),
+			y: (i, el) => isSmall ? 0 : (1 - parseFloat(el.getAttribute('data-speed'))),
 			opacity: 0,
 			scrollTrigger: {
 				trigger: '.footer',
